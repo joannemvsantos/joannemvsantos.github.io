@@ -239,7 +239,7 @@
 										<ul class="alt" style="margin: 0;">
 											<li style="font-size: smaller">Built CI for the Zephyr code from scratch: pipelines, nightly, image-size check, simulator, pre-build with automatic tagging, unit-test and system-test jobs and Coverity. Reorganised the RTOS app's unit tests (+607/-103 and +183/-728 lines).</li>
 											<li style="font-size: smaller">Made embedded Yocto builds fail on compiler warnings across 8 repositories by moving allowed exceptions into recipes, and fixed warnings in C, driver and Zephyr code, including RTOS logging macros.</li>
-											<li style="font-size: smaller">Improved crash and test diagnostics: failed embedded tests now save a memory log in every suite sharing one teardown, and I worked out the log-ring record format from raw data and listed the gaps of the existing decoder. Added a scheduled second-architecture build that catches ARM64-only breaks early.</li>
+											<li style="font-size: smaller">Improved crash and test diagnostics: failed embedded tests now save a memory log in every suite sharing one teardown, and I worked out the log-ring record format from raw data and listed the gaps of the existing decoder. Added a scheduled second-architecture build that catches ARM64-only breaks early, and hardware nightlies now archive the debug binaries needed to decode crash addresses.</li>
 										</ul>
 									</div>
 								</div>
@@ -268,7 +268,7 @@
 									</div>
 									<div>
 										<ul class="alt" style="margin: 0;">
-											<li style="font-size: smaller">Measured the impact of a stricter clang-tidy rule set on a large C++ code base (2062 findings, only 5% from the new checks) and scoped the CI gate with phased exclusions. Traced a CI-only static-analysis failure to target-only sources missing from the compile database and fixed it in sandbox builds.</li>
+											<li style="font-size: smaller">Measured the impact of a stricter clang-tidy rule set on a large C++ code base (2062 findings, only 5% from the new checks), scoped the gate with phased exclusions, then made it a voting gate: traced CI-only compile errors to target-only sources missing from the compile database, fixed the real findings (64 down to 2 in sandbox builds) and proved a POSIX-to-std::thread rewrite on hardware.</li>
 											<li style="font-size: smaller">Applied data and AI to engineering productivity: built the first flaky-test detection scripts on CI data in Splunk, tagged Robot Framework tests automatically from stability data (proof of concept), built an AI-assisted weekly CI health report that flags "green but empty" test runs, and reviewed AI-generated Linux kernel patches with before-and-after builds and kernel-version guards. I use AI coding agents daily and package the workflows as reusable team skills.</li>
 											<li style="font-size: smaller">Made nightly hardware and emulator test logs searchable in Splunk with a usage guide, and reduced maintenance load by deleting code: about 31k lines of vendored third-party libraries, 1.9k lines of emulator pipelines, 1.1k lines of Groovy and 1.8k lines of deprecated pipelines.</li>
 										</ul>
