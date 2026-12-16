@@ -218,7 +218,7 @@
 							<section class="panel color1-alt">
 								<div class="intro color1">
 									<h2 class="major">Embedded Highlights</h2>
-									<p>Zephyr RTOS logging, crash root-causing, hardware tests, requirement tests and warnings-as-errors at Nokia since July 2023.</p>
+									<p>Zephyr RTOS logging, crash root-causing, hardware and new-board testing, requirement tests and warnings-as-errors at Nokia since July 2023.</p>
 								</div>
 								<div class="inner nokia-highlights">
 									<div>
@@ -226,6 +226,7 @@
 											<li style="font-size: smaller">Delivered an embedded RTOS (Zephyr) logging system in three phases, from software design and proof of concept to runtime log-level filtering and a custom front end with macros, keeping latency and memory in check.</li>
 											<li style="font-size: smaller">Found and fixed a logging crash under stress: two reads of shared ring-buffer indices could mix old and new values and trigger a huge transfer. One atomic snapshot fixed it, confirmed on an emulator.</li>
 											<li style="font-size: smaller">Removed floating-point values from RTOS logging to reduce the risk of a known FPU-sharing hang. Wrote a fixed-point helper with defined rounding and verified it against a million random values per scale and on hardware, with review by three colleagues.</li>
+											<li style="font-size: smaller">Ran a 148-test nightly test set on a new silicon-variant board for the first time and proved from the kernel log that it ran on the new chip. Matched all 148 statuses with the older board, grouped 27 failures into 3 causes and reached 146 of 148 passing.</li>
 										</ul>
 									</div>
 									<div>
@@ -255,7 +256,7 @@
 									<div>
 										<ul class="alt" style="margin: 0;">
 											<li style="font-size: smaller">Built and evolved the SDK release automation: a nightly pipeline that assembles a candidate SDK from the latest versions of several repositories, plus automatic tagging, artifact polling, release-notes generation and validation tests. Later fixed silent release failures that had caused wrong version downgrades in 6 of 25 recent automatic updates, adding retries, failure alerts and 39 unit tests.</li>
-											<li style="font-size: smaller">Moved the merge gates of two products from emulators to real hardware boards, removing about 1.9k lines of emulator pipeline code, then migrated CI across three product lines to a new emulator platform.</li>
+											<li style="font-size: smaller">Moved the merge gates of two products from emulators to real hardware boards, removing about 1.9k lines of emulator pipeline code, then migrated CI across three product lines to a new emulator platform. Most SDK pre-build tests now also run on a hardware board, and the first SDK release used that image.</li>
 											<li style="font-size: smaller">Led the Yocto 5.0 (Scarthgap) migration across several repositories and platforms.</li>
 										</ul>
 									</div>
@@ -263,7 +264,7 @@
 										<ul class="alt" style="margin: 0;">
 											<li style="font-size: smaller">Designed a merge gate that runs an adaptation-algorithm test on every change between two teams; it caught a real incompatible change within days.</li>
 											<li style="font-size: smaller">Moved a hand-run hardware test into automated CI, with its first green run in about 60 minutes, and replaced checked-in binaries with reproducible source builds, including a device-tree overlay rebuilt by decoding the binary.</li>
-											<li style="font-size: smaller">Set up CI for three brand-new repositories end to end: review gates, clang-format and clang-tidy, Coverity, SonarQube and release tag automation. The first took 3 days, and the two newest build a full Yocto target image (about 6000 build tasks) in their pre-merge job.</li>
+											<li style="font-size: smaller">Set up CI for three brand-new repositories end to end: review gates, clang-format and clang-tidy, Coverity, SonarQube and release tag automation. The first took 3 days, and the two newest build a full Yocto target image (about 6000 build tasks) in their pre-merge job. Planned and created minimal CI for four more repositories for a new product's tests.</li>
 										</ul>
 									</div>
 									<div>
